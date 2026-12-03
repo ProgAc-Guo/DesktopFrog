@@ -2,7 +2,15 @@
 
 一个键盘驱动的 Windows 桌面宠物。启动后，小跳蛙会出现在桌面右下角。即使焦点在其他窗口，敲键时它也会跟着跳和唱。停敲满一秒，小蛙停跳，音乐暂停。再次敲键，音乐从暂停的位置继续播放。
 
-## 开始使用
+## 下载并使用
+
+**[下载 DesktopFrog.exe（64 位 Windows）](https://github.com/ProgAc-Guo/DesktopFrog/releases/latest/download/DesktopFrog.exe)**
+
+下载后双击 `DesktopFrog.exe` 即可启动，无需安装或编译。动画和演示音乐都已内置。支持 64 位 Windows 10 和 Windows 11。左键拖动小蛙可以挪位置，右键点 **送走小跳蛙** 即可退出。
+
+[查看发布记录](https://github.com/ProgAc-Guo/DesktopFrog/releases)
+
+## 从源码构建
 
 1. 在仓库页面点 **Code → Download ZIP**，解压到本机。
 2. 在解压后的目录打开 PowerShell，运行下面的命令。
@@ -11,7 +19,7 @@
    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
    ```
 
-3. 双击生成的 `DesktopFrog.exe`。左键拖动可以挪位置，右键点 **送走小跳蛙** 即可退出。
+3. 双击生成的 `DesktopFrog.exe`。
 
 需要 64 位 Windows 10 或 Windows 11，以及系统自带的 Windows PowerShell 和 .NET Framework 4.x。构建无需下载 NuGet 包。详细步骤见 [构建说明](BUILD.md)。
 
