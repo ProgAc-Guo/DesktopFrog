@@ -6,7 +6,7 @@
 
 **[下载 DesktopFrog.exe（64 位 Windows）](https://github.com/ProgAc-Guo/DesktopFrog/releases/latest/download/DesktopFrog.exe)**
 
-下载后双击 `DesktopFrog.exe` 即可启动，无需安装或编译。动画和演示音乐都已内置。支持 64 位 Windows 10 和 Windows 11。左键拖动小蛙可以挪位置，右键点 **送走小跳蛙** 即可退出。
+下载后双击 `DesktopFrog.exe` 即可启动，无需安装或编译。内置最初那只浅绿色小蛙的动画和演示音乐。支持 64 位 Windows 10 和 Windows 11。左键拖动小蛙可以挪位置，右键点 **送走小跳蛙** 即可退出。
 
 [查看发布记录](https://github.com/ProgAc-Guo/DesktopFrog/releases)
 
@@ -25,12 +25,12 @@
 
 ## 音乐和键盘输入
 
-开源版附带原创青蛙动画和一段原创演示旋律。想在本机使用自己的歌曲，可以把有权使用的 MP3 命名为 `local-music.mp3`，放到 `DesktopFrog.exe` 旁边，再重启小蛙。有关素材范围，详见 [素材说明](ASSETS.md)。
+开源版使用一段原创演示旋律。想在本机使用自己的歌曲，可以把有权使用的 MP3 命名为 `local-music.mp3`，放到 `DesktopFrog.exe` 旁边，再重启小蛙。有关素材范围，详见 [素材说明](ASSETS.md)。
 
 程序用 Windows Raw Input 接收按键事件，以便在其他窗口也能触发动画。按键标识只在内存里用于区分新按键和按住时的自动重复。程序不保存或上传键盘输入。
 
 ## 许可证
 
-本仓库的代码和原创示例素材采用 [MIT 许可证](LICENSE)。
+本仓库的代码和原创演示旋律采用 [MIT 许可证](LICENSE)。小蛙动画帧和图标的来源见 [素材说明](ASSETS.md)。
 
 [贡献指南](CONTRIBUTING.md) · [GitHub 上传步骤](PUBLISH.md)

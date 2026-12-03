@@ -10,6 +10,7 @@ $icon = Join-Path $PSScriptRoot 'frog.ico'
 $sheet = Join-Path $PSScriptRoot 'sprites.png'
 $song = Join-Path $PSScriptRoot 'frog-demo-v1.wav'
 $license = Join-Path $PSScriptRoot 'LICENSE'
+$assetNotice = Join-Path $PSScriptRoot 'ASSETS.md'
 $references = @(
     "/r:$framework\WPF\PresentationCore.dll"
     "/r:$framework\WPF\PresentationFramework.dll"
@@ -17,7 +18,7 @@ $references = @(
     "/r:$framework\System.Xaml.dll"
 )
 
-& $compiler /nologo /target:winexe /optimize+ /unsafe /codepage:65001 "/win32icon:$icon" "/out:$OutputPath" @references "/resource:$sheet,sprites.png" "/resource:$song,frog-demo-v1.wav" "/resource:$license,LICENSE" $source
+& $compiler /nologo /target:winexe /optimize+ /unsafe /codepage:65001 "/win32icon:$icon" "/out:$OutputPath" @references "/resource:$sheet,sprites.png" "/resource:$song,frog-demo-v1.wav" "/resource:$license,LICENSE" "/resource:$assetNotice,ASSETS.md" $source
 if ($LASTEXITCODE -ne 0) {
     throw "Build failed with exit code $LASTEXITCODE."
 }
