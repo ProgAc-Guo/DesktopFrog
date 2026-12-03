@@ -13,7 +13,7 @@
 
 Mac 版未经过 Apple 公证。首次打开若被系统拦截，可信任此项目的用户可在「隐私与安全性」中选择「仍要打开」。[Apple 打开方式说明](https://support.apple.com/zh-cn/102445)
 
-两个版本都内置最初那只浅绿色小蛙的动画和演示音乐，无需编译。左键拖动小蛙可以挪位置，右键点 **送走小跳蛙** 即可退出。
+两个版本都内置最初那只浅绿色小蛙的动画和青蛙乐队的《小跳蛙》剪辑版，无需编译。左键拖动小蛙可以挪位置，右键点 **送走小跳蛙** 即可退出。
 
 [查看发布记录](https://github.com/ProgAc-Guo/DesktopFrog/releases)
 
@@ -37,7 +37,7 @@ Mac 版未经过 Apple 公证。首次打开若被系统拦截，可信任此项
 
 ## 音乐和键盘输入
 
-开源版使用一段原创演示旋律。想在本机使用自己的歌曲，可以把有权使用的 MP3 命名为 `local-music.mp3`。Windows 将它放到 EXE 旁，Mac 放到 `~/Library/Application Support/DesktopFrog/`（目录可自行创建），再重启小蛙。有关素材范围，详见 [素材说明](ASSETS.md)。
+Release 下载包内置《小跳蛙》，从原曲 00:07.000 开始。从仓库源码直接构建时默认使用原创演示旋律。想在本机使用自己的歌曲，可以把有权使用的 MP3 命名为 `local-music.mp3`。Windows 将它放到 EXE 旁，Mac 放到 `~/Library/Application Support/DesktopFrog/`（目录可自行创建），再重启小蛙。有关素材范围，详见 [素材说明](ASSETS.md)。
 
 Windows 版用 Raw Input 接收按键和鼠标左键事件。Mac 版用只读事件监听触发动画。两版都不保存或上传键盘、鼠标输入。
 

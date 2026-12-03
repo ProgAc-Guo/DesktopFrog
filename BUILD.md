@@ -24,3 +24,5 @@ bash macOS/build.sh
 ```
 
 脚本生成 `dist/DesktopFrog-macOS.zip`，其中的 `DesktopFrog.app` 是 macOS 12 及以上可运行的通用应用，包含 Apple 芯片和 Intel 两种架构。脚本检查签名、两种架构和睡眠唤醒状态。需要在其他应用中响应键盘时，请在系统设置中开启输入监控。GitHub Actions 里的 **Build macOS app** 可以手动运行同一构建。
+
+源码构建默认内置演示旋律。要打包有权分发的 MP3，Windows 构建可传入 `-MusicPath`，macOS 构建可设置 `FROG_MUSIC_PATH`。官方 Release 使用从第 7 秒开始的《小跳蛙》剪辑版。

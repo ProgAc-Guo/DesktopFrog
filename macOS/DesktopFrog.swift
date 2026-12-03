@@ -179,12 +179,12 @@ final class KeyboardMonitor {
         ), let runSource = CFMachPortCreateRunLoopSource(nil, tap, 0) else { return }
         port = tap
         source = runSource
-        CFRunLoopAddSource(CFRunLoopGetMain(), runSource, kCFRunLoopCommonModes)
+        CFRunLoopAddSource(CFRunLoopGetMain(), runSource, .commonModes)
         CGEvent.tapEnable(tap: tap, enable: true)
     }
 
     deinit {
-        if let source { CFRunLoopRemoveSource(CFRunLoopGetMain(), source, kCFRunLoopCommonModes) }
+        if let source { CFRunLoopRemoveSource(CFRunLoopGetMain(), source, .commonModes) }
         if let port { CFMachPortInvalidate(port) }
     }
 }
@@ -201,8 +201,9 @@ final class FrogApp: NSObject {
 
     init?(resources: Bundle) {
         guard let image = FrogView(resources: resources),
-              let demo = resources.url(forResource: "frog-demo-v1", withExtension: "wav"),
-              let audio = Self.makePlayer(demo: demo) else { return nil }
+              let track = resources.url(forResource: "release-music", withExtension: "mp3")
+                  ?? resources.url(forResource: "frog-demo-v1", withExtension: "wav"),
+              let audio = Self.makePlayer(track: track) else { return nil }
         view = image
         player = audio
         let screen = NSScreen.main?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1024, height: 768)
@@ -262,12 +263,12 @@ final class FrogApp: NSObject {
         }
     }
 
-    private static func makePlayer(demo: URL) -> AVAudioPlayer? {
+    private static func makePlayer(track: URL) -> AVAudioPlayer? {
         if let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first {
             let local = support.appendingPathComponent("DesktopFrog/local-music.mp3")
             if let choice = try? AVAudioPlayer(contentsOf: local) { return choice }
         }
-        return try? AVAudioPlayer(contentsOf: demo)
+        return try? AVAudioPlayer(contentsOf: track)
     }
 
     @objc private func quit() { NSApp.terminate(nil) }

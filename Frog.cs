@@ -40,6 +40,7 @@ namespace DesktopFrog
         private const int SleepGlyphSpacingMilliseconds = 900;
         private const int SleepGlyphLifetimeMilliseconds = 3 * SleepGlyphSpacingMilliseconds;
         private const string DefaultSong = "frog-demo-v1.wav";
+        private const string ReleaseSong = "frog-release-song-v1.mp3";
         private const int SpriteWidth = 183;
         private const int SpriteHeight = 198;
         private const int SheetColumns = 6;
@@ -187,8 +188,10 @@ namespace DesktopFrog
                 }
 
                 Directory.CreateDirectory(directory);
-                string path = Path.Combine(directory, DefaultSong);
-                using (Stream song = typeof(FrogWindow).Assembly.GetManifestResourceStream(DefaultSong))
+                var assembly = typeof(FrogWindow).Assembly;
+                string resource = assembly.GetManifestResourceInfo(ReleaseSong) == null ? DefaultSong : ReleaseSong;
+                string path = Path.Combine(directory, resource);
+                using (Stream song = assembly.GetManifestResourceStream(resource))
                 {
                     // MediaPlayer opens a file URI, so unpack the embedded track on first use.
                     var cached = new FileInfo(path);
