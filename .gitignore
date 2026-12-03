@@ -1,0 +1,6 @@
+*.exe
+*.pdb
+*.mp3
+*.mp4
+bin/
+obj/
