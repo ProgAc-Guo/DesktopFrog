@@ -1,0 +1,22 @@
+name: Build macOS app
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build and check universal macOS app
+        run: bash macOS/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DesktopFrog-macOS
+          path: dist/DesktopFrog-macOS.zip
+          if-no-files-found: error
+          compression-level: 0

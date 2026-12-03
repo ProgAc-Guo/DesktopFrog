@@ -6,7 +6,14 @@
 
 **[下载 DesktopFrog.exe（64 位 Windows）](https://github.com/ProgAc-Guo/DesktopFrog/releases/latest/download/DesktopFrog.exe)**
 
-下载后双击 `DesktopFrog.exe` 即可启动，无需安装或编译。内置最初那只浅绿色小蛙的动画和演示音乐。支持 64 位 Windows 10 和 Windows 11。左键拖动小蛙可以挪位置，右键点 **送走小跳蛙** 即可退出。
+**[下载 DesktopFrog-macOS.zip（Apple 芯片和 Intel）](https://github.com/ProgAc-Guo/DesktopFrog/releases/latest/download/DesktopFrog-macOS.zip)**
+
+- **Windows 10 或 11**：下载后双击 `DesktopFrog.exe` 即可启动。
+- **macOS 12 或更新版本**：解压 ZIP，把 `DesktopFrog.app` 拖到「应用程序」后双击打开。要在其他应用里敲键时触发小蛙，请在「系统设置 → 隐私与安全性 → 输入监控」允许 DesktopFrog，再重新打开小蛙。[Apple 输入监控说明](https://support.apple.com/guide/mac-help/control-access-to-input-monitoring-on-mac-mchl4cedafb6/mac)
+
+Mac 版未经过 Apple 公证。首次打开若被系统拦截，可信任此项目的用户可在「隐私与安全性」中选择「仍要打开」。[Apple 打开方式说明](https://support.apple.com/zh-cn/102445)
+
+两个版本都内置最初那只浅绿色小蛙的动画和演示音乐，无需编译。左键拖动小蛙可以挪位置，右键点 **送走小跳蛙** 即可退出。
 
 [查看发布记录](https://github.com/ProgAc-Guo/DesktopFrog/releases)
 
@@ -14,6 +21,8 @@
 - 停敲满一秒，小蛙停跳，音乐暂停。满三秒，小蛙闭眼睡觉。
 
 ## 从源码构建
+
+以下步骤适用于 Windows。Mac 版构建见 [构建说明](BUILD.md)。
 
 1. 在仓库页面点 **Code → Download ZIP**，解压到本机。
 2. 在解压后的目录打开 PowerShell，运行下面的命令。
@@ -28,9 +37,9 @@
 
 ## 音乐和键盘输入
 
-开源版使用一段原创演示旋律。想在本机使用自己的歌曲，可以把有权使用的 MP3 命名为 `local-music.mp3`，放到 `DesktopFrog.exe` 旁边，再重启小蛙。有关素材范围，详见 [素材说明](ASSETS.md)。
+开源版使用一段原创演示旋律。想在本机使用自己的歌曲，可以把有权使用的 MP3 命名为 `local-music.mp3`。Windows 将它放到 EXE 旁，Mac 放到 `~/Library/Application Support/DesktopFrog/`（目录可自行创建），再重启小蛙。有关素材范围，详见 [素材说明](ASSETS.md)。
 
-程序用 Windows Raw Input 接收按键和鼠标左键事件，以便在其他窗口也能触发动画。按键标识只在内存里用于区分新按键和按住时的自动重复。程序不保存或上传键盘、鼠标输入。
+Windows 版用 Raw Input 接收按键和鼠标左键事件。Mac 版用只读事件监听触发动画。两版都不保存或上传键盘、鼠标输入。
 
 ## 许可证
 
