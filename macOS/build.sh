@@ -23,7 +23,7 @@ for arch in arm64 x86_64; do
         "$repo/macOS/DesktopFrog.swift" -o "$scratch/DesktopFrog-$arch"
 done
 xcrun lipo -create "$scratch/DesktopFrog-arm64" "$scratch/DesktopFrog-x86_64" -output "$executable"
-xcrun lipo -verify_arch arm64 x86_64 "$executable"
+xcrun lipo "$executable" -verify_arch arm64 x86_64
 plutil -lint "$app/Contents/Info.plist"
 codesign --force --sign - "$app"
 codesign --verify --strict --verbose=2 "$app"
