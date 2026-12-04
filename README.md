@@ -9,7 +9,7 @@
 **[下载 DesktopFrog-macOS.zip（Apple 芯片和 Intel）](https://github.com/ProgAc-Guo/DesktopFrog/releases/latest/download/DesktopFrog-macOS.zip)**
 
 - **Windows 10 或 11**：下载后双击 `DesktopFrog.exe` 即可启动。
-- **macOS 12 或更新版本**：解压 ZIP，把 `DesktopFrog.app` 拖到「应用程序」后双击打开。要在其他应用里敲键时触发小蛙，请在「系统设置 → 隐私与安全性 → 输入监控」允许 DesktopFrog，再重新打开小蛙。[Apple 输入监控说明](https://support.apple.com/guide/mac-help/control-access-to-input-monitoring-on-mac-mchl4cedafb6/mac)
+- **macOS 12 或更新版本**：解压 ZIP，把 `DesktopFrog.app` 拖到「应用程序」后双击打开。要在其他应用里敲键时触发小蛙，请在「系统设置 → 隐私与安全性 → 输入监控」允许 DesktopFrog，再重新打开小蛙。[Apple 输入监控说明](https://support.apple.com/zh-hans/guide/mac-help/mchl4cedafb6/mac)
 
 Mac 版未经过 Apple 公证。首次打开若被系统拦截，可信任此项目的用户可在「隐私与安全性」中选择「仍要打开」。[Apple 打开方式说明](https://support.apple.com/zh-cn/102445)
 
