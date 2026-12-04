@@ -2,35 +2,18 @@ name: Build macOS app
 
 on:
   workflow_dispatch:
-    inputs:
-      release_music_asset_id:
-        description: Optional MP3 asset ID from a draft release in this repository
-        required: false
-        type: string
+
+permissions:
+  contents: read
 
 jobs:
   macos:
     runs-on: macos-15
     timeout-minutes: 15
-    permissions:
-      # GitHub requires write access to read assets from an unpublished release.
-      contents: write
     steps:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - name: Fetch the authorized release track
-        if: inputs.release_music_asset_id != ''
-        env:
-          GH_TOKEN: ${{ github.token }}
-          MUSIC_ASSET_ID: ${{ inputs.release_music_asset_id }}
-        run: |
-          [[ "$MUSIC_ASSET_ID" =~ ^[0-9]+$ ]]
-          track="$RUNNER_TEMP/desktopfrog-release-music.mp3"
-          gh api "repos/$GITHUB_REPOSITORY/releases/assets/$MUSIC_ASSET_ID" \
-            --header 'Accept: application/octet-stream' > "$track"
-          test -s "$track"
-          echo "FROG_MUSIC_PATH=$track" >> "$GITHUB_ENV"
       - name: Build and check universal macOS app
         run: bash macOS/build.sh
       - uses: actions/upload-artifact@v4

@@ -11,11 +11,6 @@ resources="$app/Contents/Resources"
 mkdir -p "$resources" "$(dirname "$executable")" "$dist"
 cp "$repo/macOS/Info.plist" "$app/Contents/Info.plist"
 cp "$repo/sprites.png" "$repo/LICENSE" "$repo/ASSETS.md" "$resources"
-if [[ -n "${FROG_MUSIC_PATH:-}" ]]; then
-    cp "$FROG_MUSIC_PATH" "$resources/release-music.mp3"
-else
-    cp "$repo/frog-demo-v1.wav" "$resources"
-fi
 cp "$repo/macOS/closed-eyes.png" "$repo/macOS/frog.icns" "$resources"
 
 for arch in arm64 x86_64; do

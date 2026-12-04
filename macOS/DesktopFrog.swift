@@ -1,5 +1,4 @@
 import AppKit
-import AVFoundation
 import CoreGraphics
 import ImageIO
 
@@ -192,7 +191,6 @@ final class KeyboardMonitor {
 final class FrogApp: NSObject {
     private let view: FrogView
     private let window: NSPanel
-    private let player: AVAudioPlayer
     private var motion = FrogMotion(now: ProcessInfo.processInfo.systemUptime)
     private var mouseMonitor: Any?
     private var localMonitor: Any?
@@ -200,12 +198,8 @@ final class FrogApp: NSObject {
     private lazy var keyboard = KeyboardMonitor { [weak self] in self?.receiveKey() }
 
     init?(resources: Bundle) {
-        guard let image = FrogView(resources: resources),
-              let track = resources.url(forResource: "release-music", withExtension: "mp3")
-                  ?? resources.url(forResource: "frog-demo-v1", withExtension: "wav"),
-              let audio = Self.makePlayer(track: track) else { return nil }
+        guard let image = FrogView(resources: resources) else { return nil }
         view = image
-        player = audio
         let screen = NSScreen.main?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1024, height: 768)
         let size = FrogView.canvas
         window = NSPanel(contentRect: NSRect(x: screen.maxX - size.width - 24, y: screen.minY + 16,
@@ -225,8 +219,6 @@ final class FrogApp: NSObject {
         exit.target = self
         menu.addItem(exit)
         view.menu = menu
-        player.numberOfLoops = -1
-        player.prepareToPlay()
     }
 
     func start() {
@@ -254,21 +246,9 @@ final class FrogApp: NSObject {
         let now = ProcessInfo.processInfo.systemUptime
         let before = motion.state
         advance(&motion, now)
-        if before != motion.state {
-            if motion.state == .hopping { player.play() }
-            else if before == .hopping { player.pause() }
-        }
         if before != motion.state || motion.state == .hopping || motion.state == .sleeping {
             view.display(motion, at: now)
         }
-    }
-
-    private static func makePlayer(track: URL) -> AVAudioPlayer? {
-        if let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first {
-            let local = support.appendingPathComponent("DesktopFrog/local-music.mp3")
-            if let choice = try? AVAudioPlayer(contentsOf: local) { return choice }
-        }
-        return try? AVAudioPlayer(contentsOf: track)
     }
 
     @objc private func quit() { NSApp.terminate(nil) }
@@ -314,6 +294,6 @@ final class FrogApp: NSObject {
         precondition(motion.state == .waking)
         motion.update(at: 14.40)
         precondition(motion.state == .hopping)
-        withExtendedLifetime(app) { print("AppKit view, embedded audio, and awake/sleep timing OK") }
+        withExtendedLifetime(app) { print("AppKit view and awake/sleep timing OK") }
     }
 }

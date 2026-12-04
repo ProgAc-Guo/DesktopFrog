@@ -39,8 +39,6 @@ namespace DesktopFrog
         private const int WakeAlertMilliseconds = 280;
         private const int SleepGlyphSpacingMilliseconds = 900;
         private const int SleepGlyphLifetimeMilliseconds = 3 * SleepGlyphSpacingMilliseconds;
-        private const string DefaultSong = "frog-demo-v1.wav";
-        private const string ReleaseSong = "frog-release-song-v1.mp3";
         private const int SpriteWidth = 183;
         private const int SpriteHeight = 198;
         private const int SheetColumns = 6;
@@ -55,8 +53,6 @@ namespace DesktopFrog
         private readonly Stopwatch clock = Stopwatch.StartNew();
         private readonly DispatcherTimer animation = new DispatcherTimer(DispatcherPriority.Render);
         private DesktopInput input;
-        private MediaPlayer music;
-        private bool songReady;
         private FrogState state = FrogState.Sleeping;
         private long lastActivityAt;
         private long alertStart;
@@ -65,14 +61,10 @@ namespace DesktopFrog
 
         private enum FrogState { Sleeping, Waking, Hopping, Awake }
 
-        public FrogWindow(string musicDirectory = null)
+        public FrogWindow()
         {
             BitmapSource spriteSheet = LoadSpriteSheet();
             idle = ReadSprite(spriteSheet, FrameCount);
-            musicDirectory = musicDirectory ?? Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "DesktopFrog");
-
             Title = "桌面小跳蛙";
             Width = idle.PixelWidth;
             Height = idle.PixelHeight;
@@ -101,7 +93,6 @@ namespace DesktopFrog
             animation.Tick += (_, __) => UpdateAnimation();
             Loaded += (_, __) => StartSleeping(clock.ElapsedMilliseconds);
             SourceInitialized += RegisterInput;
-            OpenDefaultMusic(musicDirectory);
         }
 
         private Grid CreateFrogVisuals()
@@ -174,47 +165,6 @@ namespace DesktopFrog
                 StrokeStartLineCap = PenLineCap.Round,
                 StrokeEndLineCap = PenLineCap.Round
             });
-        }
-
-        private void OpenDefaultMusic(string directory)
-        {
-            try
-            {
-                string localSong = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "local-music.mp3");
-                if (File.Exists(localSong))
-                {
-                    OpenMusic(localSong);
-                    return;
-                }
-
-                Directory.CreateDirectory(directory);
-                var assembly = typeof(FrogWindow).Assembly;
-                string resource = assembly.GetManifestResourceInfo(ReleaseSong) == null ? DefaultSong : ReleaseSong;
-                string path = Path.Combine(directory, resource);
-                using (Stream song = assembly.GetManifestResourceStream(resource))
-                {
-                    // MediaPlayer opens a file URI, so unpack the embedded track on first use.
-                    var cached = new FileInfo(path);
-                    if (!cached.Exists || cached.Length != song.Length)
-                    {
-                        string staging = path + ".tmp";
-                        using (FileStream file = File.Create(staging))
-                            song.CopyTo(file);
-                        if (cached.Exists) File.Replace(staging, path, null);
-                        else File.Move(staging, path);
-                    }
-                }
-                OpenMusic(path);
-            }
-            catch (IOException error) { ShowDefaultMusicError(error); }
-            catch (UnauthorizedAccessException error) { ShowDefaultMusicError(error); }
-        }
-
-        private void ShowDefaultMusicError(Exception error)
-        {
-            Dispatcher.BeginInvoke(new Action(() => MessageBox.Show(this,
-                "无法加载默认歌曲。\n" + error.Message, Title,
-                MessageBoxButton.OK, MessageBoxImage.Warning)));
         }
 
         private static BitmapSource LoadSpriteSheet()
@@ -327,7 +277,6 @@ namespace DesktopFrog
             animationStart = now;
             wakeMarker.Visibility = Visibility.Collapsed;
             frog.Source = frames[FirstJumpFrame];
-            if (songReady) music.Play();
         }
 
         private void UpdateAnimation()
@@ -358,40 +307,16 @@ namespace DesktopFrog
                 state = FrogState.Awake;
                 frog.Source = idle;
                 wakeMarker.Visibility = Visibility.Collapsed;
-                if (songReady) music.Pause();
             }
 
             if (state == FrogState.Awake && idleFor >= SleepAfterMilliseconds)
                 StartSleeping(now);
         }
 
-        private void OpenMusic(string path)
-        {
-            music = new MediaPlayer();
-            music.MediaOpened += (_, __) =>
-            {
-                songReady = true;
-                if (state == FrogState.Hopping) music.Play();
-            };
-            music.MediaEnded += (_, __) =>
-            {
-                music.Position = TimeSpan.Zero;
-                if (state == FrogState.Hopping) music.Play();
-                else music.Pause();
-            };
-            music.MediaFailed += (_, args) =>
-            {
-                songReady = false;
-                ShowDefaultMusicError(args.ErrorException);
-            };
-            music.Open(new Uri(path, UriKind.Absolute));
-        }
-
         protected override void OnClosed(EventArgs args)
         {
             animation.Stop();
             if (input != null) input.Dispose();
-            if (music != null) music.Close();
             base.OnClosed(args);
         }
     }
