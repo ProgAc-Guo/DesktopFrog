@@ -10,12 +10,15 @@ executable="$app/Contents/MacOS/DesktopFrog"
 resources="$app/Contents/Resources"
 mkdir -p "$resources" "$(dirname "$executable")" "$dist"
 cp "$repo/macOS/Info.plist" "$app/Contents/Info.plist"
-cp "$repo/sprites.png" "$repo/LICENSE" "$repo/ASSETS.md" "$resources"
-cp "$repo/macOS/closed-eyes.png" "$repo/macOS/frog.icns" "$resources"
+cp "$repo/sprites.png" "$repo/yellow-sprites.png" "$repo/laugh-sprites.png" "$repo/laugh-audio.wav" \
+    "$repo/LICENSE" "$repo/ASSETS.md" "$resources"
+cp "$repo"/wake-sounds/wake-*.wav "$resources"
+cp "$repo/macOS/closed-eyes.png" "$repo/macOS/yellow-closed-eyes.png" "$repo/macOS/guitar.png" \
+    "$repo/macOS/frog.icns" "$resources"
 
 for arch in arm64 x86_64; do
     xcrun --sdk macosx swiftc -O -parse-as-library -target "$arch-apple-macos12.0" \
-        "$repo/macOS/DesktopFrog.swift" -o "$scratch/DesktopFrog-$arch"
+        "$repo/macOS/DesktopFrog.swift" "$repo/macOS/GuitarDrawing.swift" -o "$scratch/DesktopFrog-$arch"
 done
 xcrun lipo -create "$scratch/DesktopFrog-arm64" "$scratch/DesktopFrog-x86_64" -output "$executable"
 xcrun lipo "$executable" -verify_arch arm64 x86_64

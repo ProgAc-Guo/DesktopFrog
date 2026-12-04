@@ -11,7 +11,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 
 命令中的 `-ExecutionPolicy Bypass` 只影响这次 PowerShell 进程。脚本使用系统 .NET Framework 自带的 C# 编译器，生成单个 `DesktopFrog.exe`，内置小蛙动画帧和素材说明。
 
-启动后确认小蛙闭眼，头顶的 `Z` 依次向上飘出并淡去。左键点记事本或浏览器窗口，确认黄色 `!` 出现后小蛙开始跳。停敲一秒后应停止跳动，三秒后应重新睡着。全过程保持安静。右键点「送走小跳蛙」退出程序。
+启动后确认小蛙闭眼，头顶的 `Z` 依次向上飘出并淡去。左键点记事本或浏览器窗口，确认黄色 `!` 出现后小蛙开始跳。切换到黄色皮肤，等它入睡并再次叫醒，确认响起一段惊醒音效。停敲一秒后应停止跳动，三秒后应重新睡着。右键点「送走小跳蛙」退出程序。
 
 `Frog.cs` 包含 WPF 窗口、Raw Input 事件处理和动画逻辑。`sprites.png` 是透明动画帧图集。
 
@@ -23,4 +23,4 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 bash macOS/build.sh
 ```
 
-脚本生成 `dist/DesktopFrog-macOS.zip`，其中的 `DesktopFrog.app` 是 macOS 12 及以上可运行的通用应用，包含 Apple 芯片和 Intel 两种架构。脚本检查签名、两种架构和睡眠唤醒状态。需要在其他应用中响应键盘时，请在系统设置中开启输入监控。GitHub Actions 里的 **Build macOS app** 可以手动运行同一构建。
+脚本生成 `dist/DesktopFrog-macOS.zip`，其中的 `DesktopFrog.app` 是 macOS 12 及以上可运行的通用应用，包含 Apple 芯片和 Intel 两种架构。脚本检查签名、两种架构、三款皮肤、睡眠唤醒和奶龙触发流程。需要在其他应用中响应键盘时，请在系统设置中开启输入监控。GitHub Actions 里的 **Build macOS app** 可以手动运行同一构建。
