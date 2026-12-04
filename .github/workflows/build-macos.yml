@@ -8,15 +8,17 @@ on:
         required: false
         type: string
 
-permissions:
-  contents: read
-
 jobs:
   macos:
     runs-on: macos-15
     timeout-minutes: 15
+    permissions:
+      # GitHub requires write access to read assets from an unpublished release.
+      contents: write
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
       - name: Fetch the authorized release track
         if: inputs.release_music_asset_id != ''
         env:
